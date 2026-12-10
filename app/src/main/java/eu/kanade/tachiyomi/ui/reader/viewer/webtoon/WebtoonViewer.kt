@@ -311,10 +311,18 @@ class WebtoonViewer(
      * Used when an image configuration is changed.
      */
     private fun refreshAdapter() {
+        // Preferences can change before the first layout or before pages are added.
+        // Avoid notifying RecyclerView with an invalid range in that state.
+        val itemCount = adapter.itemCount
+        if (itemCount == 0 || !recycler.isLaidOut) return
+
         val position = layoutManager.findLastEndVisibleItemPosition()
-        adapter.notifyItemRangeChanged(
-            max(0, position - 3),
-            min(position + 3, adapter.itemCount - 1)
-        )
+        if (position == RecyclerView.NO_POSITION) return
+
+        val start = max(0, position - 3)
+        val end = min(position + 3, itemCount - 1)
+        if (end < start) return
+
+        adapter.notifyItemRangeChanged(start, end - start + 1)
     }
 }
