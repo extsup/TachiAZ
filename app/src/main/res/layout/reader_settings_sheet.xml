@@ -244,7 +244,7 @@
         android:layout_height="wrap_content"
         android:text="@string/pref_page_transitions"
         android:textColor="?android:attr/textColorSecondary"
-        app:layout_constraintTop_toBottomOf="@id/crop_borders" />
+        app:layout_constraintTop_toBottomOf="@id/zoom_start" />
 
     <!-- Webtoon preferences -->
 
