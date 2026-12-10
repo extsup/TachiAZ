@@ -124,9 +124,9 @@ class WebViewActivity : BaseWebViewActivity() {
         return true
     }
 
-    override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
-        val backItem = menu?.findItem(R.id.action_web_back)
-        val forwardItem = menu?.findItem(R.id.action_web_forward)
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        val backItem = menu.findItem(R.id.action_web_back)
+        val forwardItem = menu.findItem(R.id.action_web_forward)
         backItem?.isEnabled = binding.webview.canGoBack()
         forwardItem?.isEnabled = binding.webview.canGoForward()
 
