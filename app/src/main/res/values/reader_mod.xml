@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_open_in_browser">Buka di browser</string>
+    <string name="reader_side_padding">Pinggiran</string>
+
+    <style name="TextAppearance.ReaderMod.Subtitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Subtitle">
+        <item name="android:textSize">11sp</item>
+    </style>
+</resources>

@@ -1,5 +1,7 @@
 package eu.kanade.tachiyomi.ui.reader
 
+import uy.kohesive.injekt.Injekt
+import uy.kohesive.injekt.api.get
 import android.annotation.SuppressLint
 import android.annotation.TargetApi
 import android.app.ProgressDialog
@@ -399,6 +401,22 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
         }
 
         // --> EH
+        // --> Reader mod: slider side padding + tombol browser
+        binding.ehSidePaddingSeek.progress = preferences.webtoonSidePadding().get()
+        binding.ehSidePaddingValue.text = "${preferences.webtoonSidePadding().get()}%"
+        binding.ehSidePaddingSeek.setOnSeekBarChangeListener(
+            object : android.widget.SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(seekBar: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
+                    binding.ehSidePaddingValue.text = "$progress%"
+                    if (fromUser) preferences.webtoonSidePadding().set(progress)
+                }
+                override fun onStartTrackingTouch(seekBar: android.widget.SeekBar?) {}
+                override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) {}
+            }
+        )
+        binding.openInBrowser.setOnClickListener { openChapterInBrowser() }
+        // <-- Reader mod
+
         binding.expandEhButton.clicks()
             .onEach {
                 ehUtilsVisible = !ehUtilsVisible
@@ -772,6 +790,23 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
         // Set seekbar progress
         binding.pageSeekbar.max = pages.lastIndex
         binding.pageSeekbar.progress = page.index
+    }
+
+    /**
+     * Membuka chapter yang sedang dibaca di browser (dengan pilihan aplikasi).
+     */
+    private fun openChapterInBrowser() {
+        val manga = presenter.manga ?: return
+        val chapter = presenter.getCurrentChapter()?.chapter ?: return
+        val source = Injekt.get<eu.kanade.tachiyomi.source.SourceManager>().getOrStub(manga.source)
+        val http = source as? eu.kanade.tachiyomi.source.online.HttpSource ?: return
+        val url = try {
+            http.getChapterUrl(chapter)
+        } catch (e: Exception) {
+            http.baseUrl + chapter.url
+        }
+        val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
+        startActivity(android.content.Intent.createChooser(intent, null))
     }
 
     /**
