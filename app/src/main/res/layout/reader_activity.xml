@@ -65,7 +65,6 @@
                 android:paddingRight="0dp"
                 android:paddingLeft="0dp"
                 android:paddingBottom="0dp"
-                app:subtitleTextAppearance="@style/TextAppearance.ReaderMod.Subtitle"
                 app:buttonGravity="bottom" />
 
             <LinearLayout
