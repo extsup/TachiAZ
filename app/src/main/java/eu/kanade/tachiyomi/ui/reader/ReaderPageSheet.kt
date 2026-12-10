@@ -16,6 +16,9 @@ class ReaderPageSheet(
     private val activity: ReaderActivity,
     private val page: ReaderPage
 ) : BottomSheetDialog(activity) {
+    override val lifecycle: Lifecycle
+        get() = (activity as LifecycleOwner).lifecycle
+
     /**
      * View used on this sheet.
      */
