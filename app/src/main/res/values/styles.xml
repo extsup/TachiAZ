@@ -153,6 +153,10 @@
         <item name="android:textSize">20sp</item>
     </style>
 
+    <style name="TextAppearance.ReaderMod.Title" parent="TextAppearance.Medium.Title">
+        <item name="android:textSize">15sp</item>
+    </style>
+
     <style name="TextAppearance.Medium.Title.Upper">
         <item name="android:textAllCaps">true</item>
     </style>
