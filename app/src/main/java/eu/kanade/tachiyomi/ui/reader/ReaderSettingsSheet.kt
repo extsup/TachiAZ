@@ -5,6 +5,8 @@ import android.os.Bundle
 import android.widget.CompoundButton
 import android.widget.Spinner
 import androidx.annotation.ArrayRes
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import androidx.core.widget.NestedScrollView
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.tfcporciuncula.flow.Preference
@@ -22,6 +24,9 @@ import uy.kohesive.injekt.injectLazy
  * Sheet to show reader and viewer preferences.
  */
 class ReaderSettingsSheet(private val activity: ReaderActivity) : BottomSheetDialog(activity) {
+    override val lifecycle: Lifecycle
+        get() = (activity as LifecycleOwner).lifecycle
+
     private val preferences by injectLazy<PreferencesHelper>()
 
     private val binding = ReaderSettingsSheetBinding.inflate(layoutInflater)
