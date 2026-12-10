@@ -14,8 +14,6 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
-import android.view.Menu
-import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
@@ -286,39 +284,6 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
     }
 
     /**
-     * Called when the options menu of the toolbar is being created. It adds our custom menu.
-     */
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.reader, menu)
-
-        val isChapterBookmarked = presenter?.getCurrentChapter()?.chapter?.bookmark ?: false
-        menu.findItem(R.id.action_bookmark).isVisible = !isChapterBookmarked
-        menu.findItem(R.id.action_remove_bookmark).isVisible = isChapterBookmarked
-
-        return true
-    }
-
-    /**
-     * Called when an item of the options menu was clicked. Used to handle clicks on our menu
-     * entries.
-     */
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.action_bookmark -> {
-                presenter.bookmarkCurrentChapter(true)
-                invalidateOptionsMenu()
-            }
-            R.id.action_remove_bookmark -> {
-                presenter.bookmarkCurrentChapter(false)
-                invalidateOptionsMenu()
-            }
-            R.id.action_settings -> ReaderSettingsSheet(this).show()
-            R.id.action_custom_filter -> ReaderColorFilterSheet(this).show()
-        }
-        return super.onOptionsItemSelected(item)
-    }
-
-    /**
      * Called when the user clicks the back key or the button on the toolbar. The call is
      * delegated to the presenter.
      */
@@ -415,6 +380,7 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
             }
         )
         binding.openInBrowser.setOnClickListener { openChapterInBrowser() }
+        binding.ehSettings.setOnClickListener { ReaderSettingsSheet(this).show() }
         // <-- Reader mod
 
         binding.expandEhButton.clicks()
@@ -708,8 +674,6 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
         viewer?.setChapters(viewerChapters)
         binding.toolbar.subtitle = viewerChapters.currChapter.chapter.name
 
-        // Invalidate menu to show proper chapter bookmark state
-        invalidateOptionsMenu()
     }
 
     /**
@@ -978,13 +942,6 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
                 .onEach { setCustomBrightness(it) }
                 .launchIn(scope)
 
-            preferences.colorFilter().asFlow()
-                .onEach { setColorFilter(it) }
-                .launchIn(scope)
-
-            preferences.colorFilterMode().asFlow()
-                .onEach { setColorFilter(preferences.colorFilter().get()) }
-                .launchIn(scope)
         }
 
         /**
@@ -1067,57 +1024,5 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
             }
         }
 
-        /**
-         * Sets the color filter overlay according to [enabled].
-         */
-        private fun setColorFilter(enabled: Boolean) {
-            if (enabled) {
-                preferences.colorFilterValue().asFlow()
-                    .sample(100)
-                    .onEach { setColorFilterValue(it) }
-                    .launchIn(scope)
-            } else {
-                binding.colorOverlay.gone()
-            }
-        }
-
-        /**
-         * Sets the brightness of the screen. Range is [-75, 100].
-         * From -75 to -1 a semi-transparent black view is overlaid with the minimum brightness.
-         * From 1 to 100 it sets that value as brightness.
-         * 0 sets system brightness and hides the overlay.
-         */
-        private fun setCustomBrightnessValue(value: Int) {
-            // Calculate and set reader brightness.
-            val readerBrightness =
-                when {
-                    value > 0 -> {
-                        value / 100f
-                    }
-                    value < 0 -> {
-                        0.01f
-                    }
-                    else -> WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-                }
-
-            window.attributes = window.attributes.apply { screenBrightness = readerBrightness }
-
-            // Set black overlay visibility.
-            if (value < 0) {
-                binding.brightnessOverlay.visible()
-                val alpha = (abs(value) * 2.56).toInt()
-                binding.brightnessOverlay.setBackgroundColor(Color.argb(alpha, 0, 0, 0))
-            } else {
-                binding.brightnessOverlay.gone()
-            }
-        }
-
-        /**
-         * Sets the color filter [value].
-         */
-        private fun setColorFilterValue(value: Int) {
-            binding.colorOverlay.visible()
-            binding.colorOverlay.setFilterColor(value, preferences.colorFilterMode().get())
-        }
     }
 }
