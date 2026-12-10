@@ -31,8 +31,6 @@ constructor(
     private var halfHeight = 0
     private var originalHeight = 0
     private var heightSet = false
-    private var firstVisibleItemPosition = 0
-    private var lastVisibleItemPosition = 0
     private var currentScale = DEFAULT_RATE
 
     private val listener = GestureListener()
@@ -59,24 +57,15 @@ constructor(
         return super.onTouchEvent(e)
     }
 
-    override fun onScrolled(
-        dx: Int,
-        dy: Int
-    ) {
-        super.onScrolled(dx, dy)
-        val layoutManager = layoutManager
-        lastVisibleItemPosition =
-            (layoutManager as LinearLayoutManager).findLastVisibleItemPosition()
-        firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
-    }
-
     override fun onScrollStateChanged(state: Int) {
         super.onScrollStateChanged(state)
-        val layoutManager = layoutManager
-        val visibleItemCount = layoutManager?.childCount ?: 0
-        val totalItemCount = layoutManager?.itemCount ?: 0
-        atLastPosition = visibleItemCount > 0 && lastVisibleItemPosition == totalItemCount - 1
-        atFirstPosition = firstVisibleItemPosition == 0
+        val manager = layoutManager as? LinearLayoutManager
+        val visibleItemCount = manager?.childCount ?: 0
+        val totalItemCount = manager?.itemCount ?: 0
+        val lastVisiblePosition = manager?.findLastVisibleItemPosition() ?: -1
+        val firstVisiblePosition = manager?.findFirstVisibleItemPosition() ?: -1
+        atLastPosition = visibleItemCount > 0 && lastVisiblePosition == totalItemCount - 1
+        atFirstPosition = visibleItemCount > 0 && firstVisiblePosition == 0
     }
 
     private fun getPositionX(positionX: Float): Float {

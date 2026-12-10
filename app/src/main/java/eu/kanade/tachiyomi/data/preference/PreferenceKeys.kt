@@ -28,10 +28,6 @@ object PreferenceKeys {
 
     const val keepScreenOn = "pref_keep_screen_on_key"
 
-    const val customBrightness = "pref_custom_brightness_key"
-
-    const val customBrightnessValue = "custom_brightness_value"
-
     const val colorFilter = "pref_color_filter_key"
 
     const val colorFilterValue = "color_filter_value"

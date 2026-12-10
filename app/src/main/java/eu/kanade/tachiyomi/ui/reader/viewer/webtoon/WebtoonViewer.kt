@@ -75,6 +75,7 @@ class WebtoonViewer(
         recycler.gone() // Don't let the recycler layout yet
         recycler.layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
         recycler.itemAnimator = null
+        recycler.setHasFixedSize(true)
         recycler.layoutManager = layoutManager
         recycler.adapter = adapter
         recycler.addOnScrollListener(

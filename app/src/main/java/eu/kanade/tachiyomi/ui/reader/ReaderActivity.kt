@@ -66,7 +66,6 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.observeOn
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.sample
 import nucleus.factory.RequiresPresenter
 import reactivecircus.flowbinding.android.view.clicks
 import reactivecircus.flowbinding.android.widget.checkedChanges
@@ -938,10 +937,6 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
                 .onEach { setKeepScreenOn(it) }
                 .launchIn(scope)
 
-            preferences.customBrightness().asFlow()
-                .onEach { setCustomBrightness(it) }
-                .launchIn(scope)
-
         }
 
         /**
@@ -1007,20 +1002,6 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             } else {
                 window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            }
-        }
-
-        /**
-         * Sets the custom brightness overlay according to [enabled].
-         */
-        private fun setCustomBrightness(enabled: Boolean) {
-            if (enabled) {
-                preferences.customBrightnessValue().asFlow()
-                    .sample(100)
-                    .onEach { setCustomBrightnessValue(it) }
-                    .launchIn(scope)
-            } else {
-                setCustomBrightnessValue(0)
             }
         }
 

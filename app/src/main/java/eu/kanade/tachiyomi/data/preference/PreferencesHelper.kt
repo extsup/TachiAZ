@@ -84,10 +84,6 @@ class PreferencesHelper(val context: Context) {
 
     fun keepScreenOn() = flowPrefs.getBoolean(Keys.keepScreenOn, true)
 
-    fun customBrightness() = flowPrefs.getBoolean(Keys.customBrightness, false)
-
-    fun customBrightnessValue() = flowPrefs.getInt(Keys.customBrightnessValue, 0)
-
     fun colorFilter() = flowPrefs.getBoolean(Keys.colorFilter, false)
 
     fun colorFilterValue() = flowPrefs.getInt(Keys.colorFilterValue, 0)

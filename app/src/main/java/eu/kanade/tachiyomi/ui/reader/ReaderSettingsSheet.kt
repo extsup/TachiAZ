@@ -1,7 +1,6 @@
 package eu.kanade.tachiyomi.ui.reader
 
 import android.os.Build
-import android.os.Bundle
 import android.widget.CompoundButton
 import android.widget.Spinner
 import androidx.annotation.ArrayRes
@@ -21,31 +20,29 @@ import uy.kohesive.injekt.injectLazy
 /**
  * Sheet to show reader and viewer preferences.
  */
-class ReaderSettingsSheet(private val activity: ReaderActivity) : BottomSheetDialog(activity) {
+class ReaderSettingsSheet(private val activity: ReaderActivity) {
+    private val dialog = BottomSheetDialog(activity)
     private val preferences by injectLazy<PreferencesHelper>()
-
-    private val binding = ReaderSettingsSheetBinding.inflate(layoutInflater)
+    private val binding = ReaderSettingsSheetBinding.inflate(dialog.layoutInflater)
 
     init {
-        // Use activity theme for this layout
-        val view = binding.root
         val scroll = NestedScrollView(activity)
-        scroll.addView(view)
-        setContentView(scroll)
+        scroll.addView(binding.root)
+        dialog.setContentView(scroll)
     }
 
     /**
-     * Called when the sheet is created. It initializes the listeners and values of the preferences.
+     * Initializes preferences before displaying the sheet.
      */
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
+    fun show() {
         initGeneralPreferences()
 
         when (activity.viewer) {
             is PagerViewer -> initPagerPreferences()
             is WebtoonViewer -> initWebtoonPreferences()
         }
+
+        dialog.show()
     }
 
     /**
