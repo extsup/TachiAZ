@@ -154,7 +154,7 @@
     </style>
 
     <style name="TextAppearance.ReaderMod.Title" parent="TextAppearance.Medium.Title">
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">18sp</item>
     </style>
 
     <style name="TextAppearance.Medium.Title.Upper">
