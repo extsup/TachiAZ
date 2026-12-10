@@ -95,7 +95,6 @@ class ReaderSettingsSheet(private val activity: ReaderActivity) {
 
         binding.scaleType.bindToPreference(preferences.imageScaleType(), 1)
         binding.zoomStart.bindToPreference(preferences.zoomStart(), 1)
-        binding.cropBorders.bindToPreference(preferences.cropBorders())
         binding.pageTransitions.bindToPreference(preferences.pageTransitions())
     }
 
@@ -106,7 +105,6 @@ class ReaderSettingsSheet(private val activity: ReaderActivity) {
         binding.pagerPrefsGroup.invisible()
         binding.webtoonPrefsGroup.visible()
 
-        binding.cropBordersWebtoon.bindToPreference(preferences.cropBordersWebtoon())
         binding.webtoonSidePadding.bindToIntPreference(preferences.webtoonSidePadding(), R.array.webtoon_side_padding_values)
     }
 
