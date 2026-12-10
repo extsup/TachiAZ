@@ -53,11 +53,15 @@ jobs:
           name: TachiyomiAZ-${{ github.sha }}.apk
           path: ${{ env.SIGNED_RELEASE_FILE }}
 
-      - name: Publish GitHub Release
+      - name: Publish APK to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" "${SIGNED_RELEASE_FILE}" \
-            --title "TachiAZ ${GITHUB_REF_NAME}" \
-            --generate-notes
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "${SIGNED_RELEASE_FILE}" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "${SIGNED_RELEASE_FILE}" \
+              --title "TachiAZ ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi
