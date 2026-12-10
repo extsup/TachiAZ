@@ -90,7 +90,6 @@ class ReaderSettingsSheet(private val activity: ReaderActivity) {
      * Init the preferences for the pager reader.
      */
     private fun initPagerPreferences() {
-        binding.webtoonPrefsGroup.invisible()
         binding.pagerPrefsGroup.visible()
 
         binding.scaleType.bindToPreference(preferences.imageScaleType(), 1)
@@ -99,13 +98,11 @@ class ReaderSettingsSheet(private val activity: ReaderActivity) {
     }
 
     /**
-     * Init the preferences for the webtoon reader.
+     * Webtoon-specific settings are intentionally kept out of this sheet.
+     * Their preferences and runtime behavior remain unchanged.
      */
     private fun initWebtoonPreferences() {
         binding.pagerPrefsGroup.invisible()
-        binding.webtoonPrefsGroup.visible()
-
-        binding.webtoonSidePadding.bindToIntPreference(preferences.webtoonSidePadding(), R.array.webtoon_side_padding_values)
     }
 
     /**
