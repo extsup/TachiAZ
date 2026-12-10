@@ -372,10 +372,11 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
             object : android.widget.SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(seekBar: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
                     binding.ehSidePaddingValue.text = "$progress%"
-                    if (fromUser) preferences.webtoonSidePadding().set(progress)
                 }
                 override fun onStartTrackingTouch(seekBar: android.widget.SeekBar?) {}
-                override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) {}
+                override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) {
+                    preferences.webtoonSidePadding().set(seekBar?.progress ?: binding.ehSidePaddingSeek.progress)
+                }
             }
         )
         binding.openInBrowser.setOnClickListener { openChapterInBrowser() }
