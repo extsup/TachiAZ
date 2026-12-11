@@ -68,10 +68,6 @@ class MangaInfoPresenter(
             .subscribe { setFavorite(it) }
             .apply { add(this) }
 
-        // update last update date
-        lastUpdateRelay
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribeLatestCache(MangaInfoController::setLastUpdateDate)
     }
 
     private fun getMangaObservable(): Observable<Manga> {
