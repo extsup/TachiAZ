@@ -64,9 +64,7 @@ import reactivecircus.flowbinding.swiperefreshlayout.refreshes
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import uy.kohesive.injekt.injectLazy
-import java.text.DateFormat
 import java.text.DecimalFormat
-import java.util.Date
 import kotlin.coroutines.CoroutineContext
 
 /**
@@ -79,10 +77,6 @@ class MangaInfoController(private val fromSource: Boolean = false) :
     ChangeMangaCategoriesDialog.Listener,
     CoroutineScope {
     private val preferences: PreferencesHelper by injectLazy()
-
-    private val dateFormat: DateFormat by lazy {
-        preferences.dateFormat()
-    }
 
     // EXH -->
     private var lastMangaThumbnail: String? = null
@@ -471,14 +465,6 @@ class MangaInfoController(private val fromSource: Boolean = false) :
             binding.mangaChapters.text = "• " + DecimalFormat("#.#").format(count)
         } else {
             binding.mangaChapters.text = "• " + resources?.getString(R.string.unknown)
-        }
-    }
-
-    fun setLastUpdateDate(date: Date) {
-        if (date.time != 0L) {
-            binding.mangaLastUpdate.text = "• " + dateFormat.format(date)
-        } else {
-            binding.mangaLastUpdate.text = "• " + resources?.getString(R.string.unknown)
         }
     }
 
