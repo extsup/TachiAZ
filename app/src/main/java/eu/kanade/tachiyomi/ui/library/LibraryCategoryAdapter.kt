@@ -40,12 +40,9 @@ class LibraryCategoryAdapter(view: LibraryCategoryView, val controller: LibraryC
     private val searchEngine = SearchEngine()
     private var lastFilterJob: Job? = null
 
-    // Keep compatibility as searchText field was replaced when we upgraded FlexibleAdapter
-    var searchText
-        get() = getFilter(String::class.java) ?: ""
-        set(value) {
-            setFilter(value)
-        }
+    // Keep the query locally. FlexibleAdapter's built-in filter is intentionally bypassed
+    // because LibraryItem uses the custom cancellable filter below.
+    var searchText: String = ""
     // EXH <--
 
     /**
