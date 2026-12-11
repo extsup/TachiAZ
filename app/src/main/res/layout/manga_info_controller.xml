@@ -74,6 +74,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/guideline"
                 app:fabCustomSize="48dp"
+                app:maxImageSize="20dp"
                 app:backgroundTint="#424242"
                 android:foreground="@drawable/fab_favorite_border"
                 app:srcCompat="@drawable/ic_add_to_library_24dp" />
