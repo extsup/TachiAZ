@@ -1,9 +1,6 @@
 package eu.kanade.tachiyomi.ui.reader
 
-import android.os.Bundle
 import android.view.ViewGroup
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleOwner
 import com.afollestad.materialdialogs.MaterialDialog
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import eu.kanade.tachiyomi.R
@@ -17,29 +14,24 @@ import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 class ReaderPageSheet(
     private val activity: ReaderActivity,
     private val page: ReaderPage
-) : BottomSheetDialog(activity) {
-    override val lifecycle: Lifecycle
-        get() = (activity as LifecycleOwner).lifecycle
-
-    /**
-     * View used on this sheet.
-     */
-    private val binding = ReaderPageSheetBinding.inflate(layoutInflater)
-    private val view = binding.root
+) {
+    private val dialog = BottomSheetDialog(activity)
+    private val binding = ReaderPageSheetBinding.inflate(dialog.layoutInflater)
 
     init {
-        setContentView(view)
+        dialog.setContentView(binding.root)
 
         binding.setAsCoverLayout.setOnClickListener { setAsCover() }
         binding.shareLayout.setOnClickListener { share() }
         binding.saveLayout.setOnClickListener { save() }
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        val width = context.resources.getDimensionPixelSize(R.dimen.bottom_sheet_width)
+    fun show() {
+        dialog.show()
+
+        val width = activity.resources.getDimensionPixelSize(R.dimen.bottom_sheet_width)
         if (width > 0) {
-            window?.setLayout(width, ViewGroup.LayoutParams.MATCH_PARENT)
+            dialog.window?.setLayout(width, ViewGroup.LayoutParams.MATCH_PARENT)
         }
     }
 
@@ -53,7 +45,7 @@ class ReaderPageSheet(
             .message(R.string.confirm_set_image_as_cover)
             .positiveButton(android.R.string.ok) {
                 activity.setAsCover(page)
-                dismiss()
+                dialog.dismiss()
             }
             .negativeButton(android.R.string.cancel)
             .show()
@@ -64,7 +56,7 @@ class ReaderPageSheet(
      */
     private fun share() {
         activity.shareImage(page)
-        dismiss()
+        dialog.dismiss()
     }
 
     /**
@@ -72,6 +64,6 @@ class ReaderPageSheet(
      */
     private fun save() {
         activity.saveImage(page)
-        dismiss()
+        dialog.dismiss()
     }
 }
