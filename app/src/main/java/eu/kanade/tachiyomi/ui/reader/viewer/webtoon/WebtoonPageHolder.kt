@@ -128,8 +128,7 @@ class WebtoonPageHolder(
                     bottomMargin = 15.dpToPx
                 }
 
-                val marginPercent = viewer.config.sidePadding - viewer.config.minusPadding
-                val margin = Resources.getSystem().displayMetrics.widthPixels * (marginPercent / 100f)
+                val margin = Resources.getSystem().displayMetrics.widthPixels * (viewer.config.sidePadding / 100f)
                 marginEnd = margin.toInt()
                 marginStart = margin.toInt()
             }
@@ -372,6 +371,8 @@ class WebtoonPageHolder(
                 setOnImageEventListener(
                     object : SubsamplingScaleImageView.DefaultOnImageEventListener() {
                         override fun onReady() {
+                            val cropScale = scale * (1f + config.minusPadding / 50f)
+                            setScaleAndCenter(cropScale, center)
                             onImageDecoded()
                         }
 
@@ -503,6 +504,9 @@ class WebtoonPageHolder(
      * Extension method to set a [stream] into this ImageView.
      */
     private fun ImageView.setImage(stream: InputStream) {
+        val cropScale = 1f + viewer.config.minusPadding / 50f
+        scaleX = cropScale
+        scaleY = cropScale
         GlideApp.with(this)
             .asGif()
             .load(stream)
