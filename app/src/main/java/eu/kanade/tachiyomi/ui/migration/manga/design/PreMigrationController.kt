@@ -85,7 +85,7 @@ class PreMigrationController(bundle: Bundle? = null) :
 
         binding.fab.setOnClickListener {
             if (dialog?.isShowing != true) {
-                dialog = MigrationBottomSheetDialog(activity!!, R.style.SheetDialog, this)
+                dialog = MigrationBottomSheetDialog(activity!!, R.style.SheetDialog, this).create()
                 dialog?.show()
                 val bottomSheet =
                     dialog?.findViewById<FrameLayout>(
