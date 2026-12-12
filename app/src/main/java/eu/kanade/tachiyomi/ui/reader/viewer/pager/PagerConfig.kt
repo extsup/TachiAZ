@@ -22,6 +22,9 @@ class PagerConfig(private val viewer: PagerViewer, preferences: PreferencesHelpe
     var imageCropBorders = false
         private set
 
+    var minusPadding = 0
+        private set
+
     // SY -->
     var readerTheme = 0
         private set
@@ -39,6 +42,9 @@ class PagerConfig(private val viewer: PagerViewer, preferences: PreferencesHelpe
 
         preferences.cropBorders()
             .register({ imageCropBorders = it }, { imagePropertyChangedListener?.invoke() })
+
+        preferences.readerMinusPadding()
+            .register({ minusPadding = it }, { imagePropertyChangedListener?.invoke() })
 
         // SY -->
         preferences.readerTheme()

@@ -368,10 +368,11 @@ class PagerPageHolder(
                 setOnImageEventListener(
                     object : SubsamplingScaleImageView.DefaultOnImageEventListener() {
                         override fun onReady() {
+                            val cropScale = scale * (1f + config.minusPadding / 50f)
                             when (config.imageZoomType) {
-                                ZoomType.Left -> setScaleAndCenter(scale, PointF(0f, 0f))
-                                ZoomType.Right -> setScaleAndCenter(scale, PointF(sWidth.toFloat(), 0f))
-                                ZoomType.Center -> setScaleAndCenter(scale, center.also { it?.y = 0f })
+                                ZoomType.Left -> setScaleAndCenter(cropScale, PointF(0f, 0f))
+                                ZoomType.Right -> setScaleAndCenter(cropScale, PointF(sWidth.toFloat(), 0f))
+                                ZoomType.Center -> setScaleAndCenter(cropScale, center.also { it?.y = 0f })
                             }
                             onImageDecoded()
                         }
@@ -402,10 +403,11 @@ class PagerPageHolder(
                 setOnDoubleTapListener(
                     object : GestureDetector.SimpleOnGestureListener() {
                         override fun onDoubleTap(e: MotionEvent): Boolean {
-                            if (scale > 1f) {
-                                setScale(1f, e.x, e.y, true)
+                            val baseScale = 1f + viewer.config.minusPadding / 50f
+                            if (scale > baseScale + 0.01f) {
+                                setScale(baseScale, e.x, e.y, true)
                             } else {
-                                setScale(2f, e.x, e.y, true)
+                                setScale((baseScale * 2f).coerceAtMost(3f), e.x, e.y, true)
                             }
                             return true
                         }
@@ -501,6 +503,7 @@ class PagerPageHolder(
      * Extension method to set a [stream] into this ImageView.
      */
     private fun ImageView.setImage(stream: InputStream) {
+        val targetView = this
         GlideApp.with(this)
             .asGif()
             .load(stream)
@@ -527,6 +530,18 @@ class PagerPageHolder(
                         isFirstResource: Boolean
                     ): Boolean {
                         resource.setLoopCount(GifDrawable.LOOP_INTRINSIC)
+                        val photoView = targetView as? PhotoView
+                        val cropScale = 1f + viewer.config.minusPadding / 50f
+                        if (photoView != null && cropScale > 1f) {
+                            photoView.post {
+                                photoView.setScale(
+                                    cropScale,
+                                    photoView.width / 2f,
+                                    photoView.height / 2f,
+                                    false
+                                )
+                            }
+                        }
                         onImageDecoded()
                         return false
                     }

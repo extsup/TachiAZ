@@ -128,7 +128,8 @@ class WebtoonPageHolder(
                     bottomMargin = 15.dpToPx
                 }
 
-                val margin = Resources.getSystem().displayMetrics.widthPixels * (viewer.config.sidePadding / 100f)
+                val marginPercent = viewer.config.sidePadding - viewer.config.minusPadding
+                val margin = Resources.getSystem().displayMetrics.widthPixels * (marginPercent / 100f)
                 marginEnd = margin.toInt()
                 marginStart = margin.toInt()
             }

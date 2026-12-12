@@ -379,6 +379,20 @@ class ReaderActivity : BaseRxActivity<ReaderActivityBinding, ReaderPresenter>() 
                 }
             }
         )
+        val minusPadding = preferences.readerMinusPadding().get()
+        binding.ehMinusPaddingSeek.progress = minusPadding
+        binding.ehMinusPaddingValue.text = if (minusPadding == 0) "0%" else "-${minusPadding}%"
+        binding.ehMinusPaddingSeek.setOnSeekBarChangeListener(
+            object : android.widget.SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(seekBar: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
+                    binding.ehMinusPaddingValue.text = if (progress == 0) "0%" else "-${progress}%"
+                }
+                override fun onStartTrackingTouch(seekBar: android.widget.SeekBar?) {}
+                override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) {
+                    preferences.readerMinusPadding().set(seekBar?.progress ?: binding.ehMinusPaddingSeek.progress)
+                }
+            }
+        )
         binding.openInBrowser.setOnClickListener { openChapterInBrowser() }
         binding.ehSettings.setOnClickListener { ReaderSettingsSheet(this).show() }
         // <-- Reader mod

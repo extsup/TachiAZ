@@ -214,9 +214,34 @@
                         android:layout_height="wrap_content"
                         android:gravity="end"
                         tools:text="0%" />
+                </LinearLayout>
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp">
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reader_minus_padding" />
 
+                    <SeekBar
+                        android:id="@+id/eh_minus_padding_seek"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="10" />
+
+                    <TextView
+                        android:id="@+id/eh_minus_padding_value"
+                        android:layout_width="40dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        tools:text="-0%" />
                 </LinearLayout>
 
                 <LinearLayout

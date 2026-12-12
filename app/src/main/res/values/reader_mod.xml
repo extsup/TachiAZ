@@ -2,5 +2,6 @@
 <resources>
     <string name="reader_open_in_browser">Buka di browser</string>
     <string name="reader_side_padding">Pinggiran</string>
+    <string name="reader_minus_padding">Potong pinggiran</string>
 
 </resources>
