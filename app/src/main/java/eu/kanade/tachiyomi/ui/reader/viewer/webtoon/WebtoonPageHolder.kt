@@ -371,8 +371,7 @@ class WebtoonPageHolder(
                 setOnImageEventListener(
                     object : SubsamplingScaleImageView.DefaultOnImageEventListener() {
                         override fun onReady() {
-                            val cropScale = scale * (1f + config.minusPadding / 50f)
-                            setScaleAndCenter(cropScale, center)
+                            scaleX = 1f + config.minusPadding / 50f
                             onImageDecoded()
                         }
 
@@ -504,9 +503,7 @@ class WebtoonPageHolder(
      * Extension method to set a [stream] into this ImageView.
      */
     private fun ImageView.setImage(stream: InputStream) {
-        val cropScale = 1f + viewer.config.minusPadding / 50f
-        scaleX = cropScale
-        scaleY = cropScale
+        scaleX = 1f + viewer.config.minusPadding / 50f
         GlideApp.with(this)
             .asGif()
             .load(stream)

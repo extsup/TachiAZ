@@ -368,12 +368,7 @@ class PagerPageHolder(
                 setOnImageEventListener(
                     object : SubsamplingScaleImageView.DefaultOnImageEventListener() {
                         override fun onReady() {
-                            val cropScale = scale * (1f + config.minusPadding / 50f)
-                            when (config.imageZoomType) {
-                                ZoomType.Left -> setScaleAndCenter(cropScale, PointF(0f, 0f))
-                                ZoomType.Right -> setScaleAndCenter(cropScale, PointF(sWidth.toFloat(), 0f))
-                                ZoomType.Center -> setScaleAndCenter(cropScale, center.also { it?.y = 0f })
-                            }
+                            scaleX = 1f + config.minusPadding / 50f
                             onImageDecoded()
                         }
 
@@ -404,10 +399,10 @@ class PagerPageHolder(
                     object : GestureDetector.SimpleOnGestureListener() {
                         override fun onDoubleTap(e: MotionEvent): Boolean {
                             val baseScale = 1f + viewer.config.minusPadding / 50f
-                            if (scale > baseScale + 0.01f) {
-                                setScale(baseScale, e.x, e.y, true)
+                            if (scaleX > baseScale + 0.01f) {
+                                scaleX = baseScale
                             } else {
-                                setScale((baseScale * 2f).coerceAtMost(3f), e.x, e.y, true)
+                                scaleX = (baseScale * 2f).coerceAtMost(3f)
                             }
                             return true
                         }
@@ -530,18 +525,7 @@ class PagerPageHolder(
                         isFirstResource: Boolean
                     ): Boolean {
                         resource.setLoopCount(GifDrawable.LOOP_INTRINSIC)
-                        val photoView = targetView as? PhotoView
-                        val cropScale = 1f + viewer.config.minusPadding / 50f
-                        if (photoView != null && cropScale > 1f) {
-                            photoView.post {
-                                photoView.setScale(
-                                    cropScale,
-                                    photoView.width / 2f,
-                                    photoView.height / 2f,
-                                    false
-                                )
-                            }
-                        }
+                        targetView.scaleX = 1f + viewer.config.minusPadding / 50f
                         onImageDecoded()
                         return false
                     }
