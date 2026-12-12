@@ -11,8 +11,6 @@ import android.widget.Toast
 import com.bluelinelabs.conductor.Controller
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.tfcporciuncula.flow.Preference
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleOwner
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.preference.PreferencesHelper
 import eu.kanade.tachiyomi.databinding.MigrationBottomSheetBinding
@@ -31,9 +29,6 @@ class MigrationBottomSheetDialog(
         activity,
         theme
     ) {
-    override val lifecycle: Lifecycle
-        get() = (activity as LifecycleOwner).lifecycle
-
     /**
      * Preferences helper.
      */
