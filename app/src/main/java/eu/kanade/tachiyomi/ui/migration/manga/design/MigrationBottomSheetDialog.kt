@@ -2,7 +2,6 @@ package eu.kanade.tachiyomi.ui.migration.manga.design
 
 import android.app.Activity
 import android.content.res.Configuration
-import android.os.Bundle
 import android.widget.CompoundButton
 import android.widget.LinearLayout
 import android.widget.RadioButton
@@ -24,16 +23,13 @@ class MigrationBottomSheetDialog(
     private val activity: Activity,
     theme: Int,
     private val listener: StartMigrationListener
-) :
-    BottomSheetDialog(
-        activity,
-        theme
-    ) {
+) {
     /**
      * Preferences helper.
      */
     private val preferences by injectLazy<PreferencesHelper>()
 
+    private val dialog = BottomSheetDialog(activity, theme)
     private val binding = MigrationBottomSheetBinding.inflate(activity.layoutInflater)
 
     init {
@@ -41,18 +37,11 @@ class MigrationBottomSheetDialog(
         // val scroll = NestedScrollView(context)
         // scroll.addView(view)
 
-        setContentView(binding.root)
+        dialog.setContentView(binding.root)
         if (activity.resources.configuration?.orientation == Configuration.ORIENTATION_LANDSCAPE) {
             binding.sourceGroup.orientation = LinearLayout.HORIZONTAL
         }
-        window?.setBackgroundDrawable(null)
-    }
-
-    /**
-     * Called when the sheet is created. It initializes the listeners and values of the preferences.
-     */
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        dialog.window?.setBackgroundDrawable(null)
 
         initPreferences()
 
@@ -65,9 +54,11 @@ class MigrationBottomSheetDialog(
                     null
                 }
             )
-            dismiss()
+            dialog.dismiss()
         }
     }
+
+    fun create(): BottomSheetDialog = dialog
 
     /**
      * Init general reader preferences.
